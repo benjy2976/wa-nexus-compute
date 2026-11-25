@@ -13,6 +13,7 @@ if ((Read-NexusJson "$target/owner.json").project -ne 'nexus-compute') { throw '
 $links=@(Get-ChildItem -LiteralPath $target -Recurse -Force | Where-Object { $_.Attributes -band [IO.FileAttributes]::ReparsePoint })
 if ($links.Count) { throw 'Refusing recursive deletion with reparse points.' }
 if ($PSCmdlet.ShouldProcess($target,'Remove only NEXUS state, managed engine and private models')) {
+    if (Test-Path "$target/lan.json") { & "$PSScriptRoot/lan.ps1" -Action Disable }
     & "$PSScriptRoot/disconnect.ps1"
     Stop-NexusNode
     & "$PSScriptRoot/configure.ps1" -DisableAutoStart
