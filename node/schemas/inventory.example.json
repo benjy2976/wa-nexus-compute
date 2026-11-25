@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0",
+  "nodeId": "00000000-0000-4000-8000-000000000001",
+  "name": "example-node",
+  "softwareVersion": "0.1.0",
+  "engine": {
+    "name": "ollama",
+    "version": null
+  },
+  "endpoint": "http://127.0.0.1:11435/v1",
+  "state": "offline",
+  "lastSeen": "2026-11-24T00:00:00Z",
+  "activeRequests": null,
+  "models": [],
+  "loadedModels": [],
+  "capabilities": [
+    "chat"
+  ],
+  "hardware": {
+    "os": null,
+    "cpu": [],
+    "gpu": [],
+    "disks": [],
+    "warnings": []
+  }
+}

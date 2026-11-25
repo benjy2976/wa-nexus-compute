@@ -1,0 +1,8 @@
+{
+  "engine": "ollama",
+  "port": 11435,
+  "context": 2048,
+  "parallel": 1,
+  "keepAlive": "60s",
+  "policy": "auto"
+}

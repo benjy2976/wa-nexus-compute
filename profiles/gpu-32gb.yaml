@@ -1,0 +1,19 @@
+{
+  "name": "gpu-32gb",
+  "minVramGiB": 32,
+  "minRamGiB": 48,
+  "diskGiB": 40,
+  "candidates": [
+    "qwen3:32b"
+  ],
+  "quantization": "Q4_K_M (verify /api/show)",
+  "context": 2048,
+  "parallel": 1,
+  "maxLoadedModels": 1,
+  "policy": "auto",
+  "expectedCapabilities": [
+    "completion",
+    "tools"
+  ],
+  "reserveVramMiB": 2048
+}

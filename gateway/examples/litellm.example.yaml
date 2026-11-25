@@ -1,0 +1,12 @@
+# Design-only local deployment. Replace endpoint through approved private configuration.
+model_list:
+  - model_name: nexus-private
+    litellm_params:
+      model: ollama_chat/qwen3.5:9b-q4_K_M
+      api_base: https://node.example.invalid:8443
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+litellm_settings:
+  set_verbose: false
+router_settings:
+  num_retries: 1

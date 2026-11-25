@@ -1,0 +1,19 @@
+{
+  "name": "cpu-only",
+  "minVramGiB": 0,
+  "minRamGiB": 8,
+  "diskGiB": 8,
+  "candidates": [
+    "qwen3:1.7b"
+  ],
+  "quantization": "Q4_K_M (verify /api/show)",
+  "context": 2048,
+  "parallel": 1,
+  "maxLoadedModels": 1,
+  "policy": "cpu",
+  "expectedCapabilities": [
+    "completion",
+    "tools"
+  ],
+  "reserveVramMiB": 2048
+}

@@ -1,0 +1,11 @@
+.nexus/
+*.local.*
+.env
+!.env.example
+*.log
+*.zip
+*.exe
+*.gguf
+TestResults.xml
+tests/results/
+__pycache__/

@@ -1,0 +1,19 @@
+{
+  "name": "gpu-24gb",
+  "minVramGiB": 24,
+  "minRamGiB": 32,
+  "diskGiB": 24,
+  "candidates": [
+    "qwen3:14b"
+  ],
+  "quantization": "Q4_K_M (verify /api/show)",
+  "context": 2048,
+  "parallel": 1,
+  "maxLoadedModels": 1,
+  "policy": "auto",
+  "expectedCapabilities": [
+    "completion",
+    "tools"
+  ],
+  "reserveVramMiB": 2048
+}

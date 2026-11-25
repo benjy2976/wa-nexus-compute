@@ -1,0 +1,19 @@
+{
+  "name": "gpu-12gb",
+  "minVramGiB": 12,
+  "minRamGiB": 16,
+  "diskGiB": 20,
+  "candidates": [
+    "qwen3.5:9b-q4_K_M"
+  ],
+  "quantization": "Q4_K_M (verify /api/show)",
+  "context": 2048,
+  "parallel": 1,
+  "maxLoadedModels": 1,
+  "policy": "auto",
+  "expectedCapabilities": [
+    "completion",
+    "tools"
+  ],
+  "reserveVramMiB": 2048
+}

@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NEXUS Node Inventory v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "nodeId",
+    "name",
+    "softwareVersion",
+    "engine",
+    "endpoint",
+    "state",
+    "lastSeen",
+    "activeRequests",
+    "models",
+    "loadedModels",
+    "capabilities",
+    "hardware"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "nodeId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "softwareVersion": {
+      "type": "string"
+    },
+    "engine": {
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "enum": [
+            "ollama"
+          ]
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "endpoint": {
+      "type": "string",
+      "format": "uri"
+    },
+    "state": {
+      "enum": [
+        "available",
+        "busy",
+        "offline",
+        "degraded",
+        "paused",
+        "draining",
+        "maintenance"
+      ]
+    },
+    "lastSeen": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "activeRequests": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "digest",
+          "size"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "digest": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "loadedModels": {
+      "type": "array"
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "hardware": {
+      "type": "object",
+      "required": [
+        "os",
+        "cpu",
+        "gpu",
+        "disks",
+        "warnings"
+      ],
+      "properties": {
+        "os": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "cpu": {
+          "type": "array"
+        },
+        "gpu": {
+          "type": "array"
+        },
+        "disks": {
+          "type": "array"
+        },
+        "warnings": {
+          "type": "array"
+        }
+      }
+    }
+  }
+}
